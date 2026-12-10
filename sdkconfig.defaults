@@ -1,0 +1,57 @@
+# Board: ESP32-S3-N16R8 (16 MB QIO flash, 8 MB octal PSRAM)
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Octal PSRAM: extra WiFi/lwIP buffers for throughput
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# NAT router (NAPT) between the board's own AP and the uplink WiFi
+CONFIG_LWIP_IP_FORWARD=y
+CONFIG_LWIP_IPV4_NAPT=y
+CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=64
+
+# WiFi performance
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=64
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=64
+CONFIG_ESP_WIFI_RX_BA_WIN=32
+CONFIG_ESP_WIFI_TX_BA_WIN=32
+
+# WPA3 (SAE) on the board's own AP too
+CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=y
+CONFIG_ESP_WIFI_SOFTAP_SAE_SUPPORT=y
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Console over the native USB-C port ("USB"), no bridge chip
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# WireGuard + SOCKS5
+# lwIP core locking: the tunnel is driven from our own task
+CONFIG_LWIP_TCPIP_CORE_LOCKING=y
+# Up to 8 SOCKS5 sessions (2 sockets each) + listener + DNS
+CONFIG_LWIP_MAX_SOCKETS=24
+# Larger TCP windows (plenty of PSRAM)
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=16384
+CONFIG_LWIP_TCP_WND_DEFAULT=16384
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=16
+# Watchdog: if a watched task hangs, the board restarts
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=30
+# Never compile debug logs in (some components would print sensitive data)
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+# HTTPS with ESP-IDF's trusted CA bundle (publicip command)
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+# esp_netif keeps its pointer in client_data instead of netif->state. Without this,
+# adding the WireGuard interface (which uses netif->state) makes esp_netif mistake it
+# for one of its own and the board crashes. It only changes where that pointer lives.
+CONFIG_ESP_NETIF_BRIDGE_EN=y

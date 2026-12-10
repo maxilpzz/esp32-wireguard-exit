@@ -1,0 +1,24 @@
+# ESP-IDF build output
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# Anything that could hold credentials: NEVER commit it.
+# The real configuration lives only in the board's NVS.
+*.env
+.env*
+secrets*
+*secret*
+credentials*
+wifi*.txt
+nvs*.csv
+nvs*.bin
+*.nvs
+*.pem
+*.key
+
+# macOS / editors
+.DS_Store
+.vscode/
+.claude/settings.local.json

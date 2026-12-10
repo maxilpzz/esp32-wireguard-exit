@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>esp32-wireguard-exit</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+body { background: #c0c0c0; margin: 0; padding: 20px 10px; font-family: Verdana, Arial, sans-serif; font-size: 13px; color: #000; }
+#page { max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid #808080; padding: 0 18px 14px; }
+h1 { font-family: "Times New Roman", Times, serif; font-size: 30px; margin: 16px 0 2px; }
+h2 { font-size: 14px; background: #000080; color: #fff; padding: 3px 6px; margin: 18px 0 8px; }
+a { color: #0000ee; } a:visited { color: #551a8b; }
+pre { background: #000; color: #c0c0c0; padding: 8px; font-size: 12px; overflow-x: auto; }
+code { font-family: "Courier New", Courier, monospace; }
+hr { border: 0; border-top: 1px solid #808080; }
+.small { font-size: 11px; color: #555; }
+.box { border: 1px dashed #808080; background: #ffffcc; padding: 6px 8px; }
+button { font-family: Verdana, Arial, sans-serif; font-size: 13px; padding: 4px 14px; }
+</style>
+</head>
+<body>
+<div id="page">
+
+<h1>esp32-wireguard-exit</h1>
+<p><i>A residential exit node on an ESP32-S3.</i></p>
+<hr>
+
+<p>The board connects to a WiFi network and opens a WireGuard tunnel to your server.
+Your server can then use the board's internet connection through a SOCKS5 proxy
+inside the tunnel. No ports to open on the router, and it works behind CGNAT.</p>
+
+<h2>1. Install the firmware</h2>
+<p>You need an ESP32-S3 board (16 MB flash, 8 MB PSRAM), a USB data cable, and
+Chrome or Edge on a computer.</p>
+<p>Plug the board into its <b>USB</b> port and press:</p>
+<p>
+<esp-web-install-button manifest="manifest.json">
+  <button slot="activate">Install firmware</button>
+  <span slot="unsupported"><b>Your browser can't do this.</b> Use Chrome or Edge on a computer.</span>
+  <span slot="not-allowed"><b>This page must be opened over HTTPS.</b></span>
+</esp-web-install-button>
+&nbsp; <span class="small">version __VERSION__</span>
+</p>
+<p class="small">New board: say yes to erasing it. Updating a board that is already set up:
+don't erase, and its settings are kept. Port not showing up? Hold BOOT, press RST,
+release BOOT, try again.</p>
+
+<h2>2. Set it up</h2>
+<p>Open a serial terminal on the board's port (115200 baud), for example
+<a href="https://googlechromelabs.github.io/serial-terminal/">this one in the browser</a>,
+<code>screen</code> or PuTTY. Press Enter and type:</p>
+<pre>uplink "Home WiFi"
+wg genkey
+wg peer &lt;server public key&gt;
+wg endpoint &lt;server IP&gt;
+wg apply</pre>
+<p>Passwords and keys are typed there and never shown on screen. Server setup and the
+full command list are in the <a href="https://github.com/maxilpzz/esp32-wireguard-exit#quick-start">README</a>.</p>
+
+<h2>Please note</h2>
+<p class="box">Everything that goes through the board leaves with that network's public IP.
+Only use it on your own network, or with the owner's permission.</p>
+
+<hr>
+<p class="small">
+<a href="https://github.com/maxilpzz/esp32-wireguard-exit">Source code</a> |
+<a href="https://github.com/maxilpzz/esp32-wireguard-exit/releases">Downloads</a> |
+<a href="https://github.com/maxilpzz/esp32-wireguard-exit/blob/main/SECURITY.md">Security</a>
+<br>Free for non-commercial use (<a href="https://github.com/maxilpzz/esp32-wireguard-exit/blob/main/LICENSE">PolyForm Noncommercial</a>). Installer by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.
+</p>
+
+</div>
+</body>
+</html>

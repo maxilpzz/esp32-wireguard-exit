@@ -1,0 +1,16 @@
+{
+  "name": "esp32-wireguard-exit",
+  "version": "__VERSION__",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/esp32-wireguard-exit-esp32s3.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+menu "WiFi router"
+
+    config ROUTER_LED_GPIO
+        int "GPIO of the addressable RGB LED (WS2812)"
+        default 48
+        help
+            GPIO48 on most ESP32-S3-DevKitC-1 v1.0 boards and clones; GPIO38 on v1.1.
+
+    config ROUTER_AP_MAX_CLIENTS
+        int "Maximum devices on the board's own AP"
+        range 1 10
+        default 4
+
+    config ROUTER_AP_ALLOW_PRIVATE
+        bool "Let AP clients reach private addresses (the uplink network's LAN)"
+        default n
+        help
+            By default, devices on the board's own access point can only reach the
+            internet: private, CGNAT and link-local destinations (the host network's
+            router, NAS, cameras...) are dropped, and AP clients get 1.1.1.1 as DNS if
+            the uplink's DNS server is private. Enable this only on networks you own.
+
+endmenu
+
+menu "Exit node (WireGuard + SOCKS5)"
+
+    config BRIDGE_DEFAULT_LOCAL_IP
+        string "Board IP inside the tunnel"
+        default "10.66.0.2"
+
+    config BRIDGE_DEFAULT_PEER_IP
+        string "Server IP inside the tunnel (the only accepted source)"
+        default "10.66.0.1"
+
+    config BRIDGE_DEFAULT_PORT
+        int "Server WireGuard UDP port"
+        range 1 65535
+        default 51820
+
+    config BRIDGE_KEEPALIVE_S
+        int "Persistent keepalive (s)"
+        range 10 120
+        default 25
+
+    config BRIDGE_REDIAL_S
+        int "Seconds without a session before redialing from scratch (and re-resolving DNS)"
+        range 60 1800
+        default 180
+
+    config BRIDGE_TUNNEL_RESTART_MIN
+        int "Minutes with the tunnel down (WiFi up) before restarting the board"
+        range 5 240
+        default 15
+
+    config BRIDGE_WIFI_RESTART_MIN
+        int "Minutes without the uplink WiFi before restarting the board"
+        range 5 240
+        default 30
+
+    config SOCKS_PORT
+        int "SOCKS5 port (tunnel IP only)"
+        range 1 65535
+        default 1080
+
+    config SOCKS_MAX_SESSIONS
+        int "Concurrent SOCKS5 connections"
+        range 1 10
+        default 8
+
+    config SOCKS_IDLE_TIMEOUT_S
+        int "Seconds without traffic before closing a SOCKS5 connection"
+        range 10 3600
+        default 120
+
+    config SOCKS_ONLY_WEB_PORTS
+        bool "Only allow destinations on ports 80 and 443"
+        default y
+
+endmenu

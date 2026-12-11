@@ -21,4 +21,3 @@ nvs*.bin
 # macOS / editors
 .DS_Store
 .vscode/
-.claude/settings.local.json
